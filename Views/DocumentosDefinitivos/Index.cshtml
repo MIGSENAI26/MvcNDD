@@ -1,0 +1,71 @@
+﻿@model IEnumerable<MvcNDD.Models.DocumentoDefinitivo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Novo documento</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Data de Criacao
+            </th>
+            <th>
+                Data de Upload
+            </th>
+            <th>
+                Nome do Arquivo
+            </th>
+            <th>
+                Caminho do Arquivo
+            </th>
+            <th>
+                Tipo de Arquivo
+            </th>
+            <th>
+                Responsavel
+            </th>
+            <th>
+                Tempo de Armazenamento
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataCriacao)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataUpload)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomeArquivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CaminhoArquivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoArquivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Responsavel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TempoArmazenamento)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
